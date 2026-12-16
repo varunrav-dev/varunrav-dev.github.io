@@ -458,7 +458,7 @@ fv();</script>
 <h2 class="pd-sr" id="pdOverviewTitle" tabindex="-1">Overview</h2>
 <section class="panel pd-hero pd-overview-balance" aria-labelledby="pd-value-title">
 <h2 id="pd-value-title">Balance</h2><p class="pd-value" id="value"></p>
-<div class="pd-balance"><div><span>Cash</span><strong id="cash"></strong></div><div><span>Realized P/L</span><strong id="realized"></strong></div></div>
+<div class="pd-balance"><div><span>Virtual cash</span><strong id="cash"></strong></div><div><span>Realized P/L</span><strong id="realized"></strong></div></div>
 <p id="pdPendingOrder" hidden><button type="button" id="pdCheckOrder" class="quiet">Check previous order</button></p>
 <details id="pdYourDisclosure" hidden><summary>Your instruments</summary><div id="pdYourInstruments"></div></details>
 </section>
@@ -476,12 +476,12 @@ fv();</script>
 </div></section>
 <section class="panel" aria-labelledby="pd-search-title"><h2 id="pd-search-title">Search stocks</h2>
 <label class="pd-sr" for="pdSearch">Search stocks</label><input id="pdSearch" type="search" placeholder="Ticker or company name" autocomplete="off" spellcheck="false">
-<p class="pd-muted pd-search-hint">Market · 2 stocks</p><div id="pdResults"></div></section>
+<p class="pd-muted pd-search-hint">Demo market · 2 stocks</p><div id="pdResults"></div></section>
 </section>
 <section id="pdDetail" aria-label="Instrument details" hidden>
 <button id="pdBack" class="quiet" type="button">‹ Overview</button>
 <section class="panel market pd-market" id="market" aria-labelledby="pdDetailTitle">
-<p class="kicker">MARKET</p><h2 id="pdDetailTitle" tabindex="-1"></h2>
+<p class="kicker">DEMO MARKET</p><h2 id="pdDetailTitle" tabindex="-1"></h2>
 <div class="pd-market-stats"><p id="priceName"></p><div class="pd-market-price"><strong id="priceValue"></strong><p id="priceChange" class="pd-change"></p></div></div>
 <p id="priceMeasure" class="pd-muted"></p><div class="pd-graph pd-pro-chart" id="marketPlot" tabindex="0" role="group" aria-label="Interactive price chart"></div><div id="marketStart" hidden></div><div id="marketEnd" hidden></div>
 <p id="pdChartReading" role="status"></p>
@@ -496,7 +496,7 @@ fv();</script>
 <label>Expiry<select id="expiryPick"></select></label><p class="note">Tap a call or put premium to see its chart and trade options. Premiums are per share; one contract covers 100 shares.</p><div class="pd-ladder-head" aria-hidden="true"><b>Calls</b><b>Strike</b><b>Puts</b></div><div id="ladderRows"></div></details>
 <section class="panel" id="trade-ticket" hidden aria-labelledby="ticket-title"><p class="kicker">ORDER</p><h2 id="ticket-title" tabindex="-1">Trade ticket</h2><form id="order"><label>Instrument<select id="symbol"></select></label><div class="pair"><label>Side<select id="side"><option>Buy</option><option>Sell</option></select></label><label id="qtyLabel">Quantity<input id="qty" type="number" inputmode="numeric" min="1" max="10000" step="1" value="1" required></label></div><p class="estimate" id="estimate"></p><button id="submitOrder">Place order</button></form><p id="message" class="message" role="status"></p></section>
 </section>
-<footer><p>No brokerage connection. No real trades or money.</p><div id="guestReset" hidden><div><button type="button" id="reset" class="quiet" aria-controls="resetConfirm" aria-expanded="false">Reset guest portfolio</button></div><div id="resetConfirm" hidden><p>Reset deletes this browser's guest trade history and positions.</p><button type="button" id="confirm">Confirm reset</button></div><p id="resetStatus" role="status"></p></div><a href="projects.html" class="back">Back to Projects</a></footer></div></main><style>
+<footer><div id="guestReset" hidden><div><button type="button" id="reset" class="quiet" aria-controls="resetConfirm" aria-expanded="false">Reset guest portfolio</button></div><div id="resetConfirm" hidden><p>Reset deletes this browser's guest trade history and positions.</p><button type="button" id="confirm">Confirm reset</button></div><p id="resetStatus" role="status"></p></div><a href="projects.html" class="back">Back to Projects</a></footer></div></main><style>
 .paper-desk #pdMarketCharts{margin:0 0 12px}
 .paper-desk #stockDetail{margin-top:12px;scroll-margin-top:12px}
 .paper-desk .pd-stock-chart{width:100%;height:480px;border:0;display:block;border-radius:8px;background:#101113}
