@@ -11,7 +11,7 @@
     r: document.referrer || ""
   });
   try {
-    if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([payload], { type: "application/json" }))) return;
+    if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, payload)) return;
   } catch (e) { /* fall through to fetch */ }
   try {
     fetch(ENDPOINT, { method: "POST", body: payload, keepalive: true, mode: "cors", credentials: "omit",
