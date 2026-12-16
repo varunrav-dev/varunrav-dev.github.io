@@ -6,7 +6,7 @@
 <title>Games</title>
 <meta name="description" content="Practice trading, play AI poker, race through Chicken Crossing, or play Checkers in your browser.">
 <link rel="stylesheet" href="styles.css?v=orange-2026-12-16">
-<link rel="stylesheet" href="poker.css?v=20261216-1">
+<link rel="stylesheet" href="poker.css?v=20261216-2">
 </head>
 <body>
 <header class="site-nav">
@@ -66,10 +66,20 @@
             </div>
           </div>
           <p id="pkStatus" class="game-status pk-status" role="status" tabindex="-1">Deal a hand to start.</p>
+          <div id="pkSizing" class="pk-sizing" role="group" aria-labelledby="pkAmountLabel" hidden>
+            <label id="pkAmountLabel" for="pkAmount">Bet amount</label>
+            <span id="pkAmountValue" class="pk-size-value"></span>
+            <div class="pk-size-controls">
+              <button class="game-btn" id="pkMin" type="button">Min</button>
+              <input id="pkAmount" type="range" step="1" aria-describedby="pkAmountBounds">
+              <button class="game-btn" id="pkMax" type="button">Max</button>
+            </div>
+            <p id="pkAmountBounds" class="pk-size-bounds"></p>
+          </div>
           <div class="pk-actions" role="group" aria-label="Poker actions">
             <button class="game-btn" id="pkFold" type="button" disabled>Fold</button>
             <button class="game-btn" id="pkCall" type="button" disabled>Check</button>
-            <button class="game-btn" id="pkBet" type="button" disabled>Bet</button>
+            <button class="game-btn" id="pkBet" type="button" disabled>Bet / raise</button>
           </div>
           <div class="pk-actions pk-match" role="group" aria-label="Match controls">
             <button class="game-btn pk-deal" id="pkDeal" type="button" disabled>Deal hand</button>
@@ -79,7 +89,7 @@
           <details class="pk-rules">
             <summary>How to play</summary>
             <p>Make your best five-card hand from your two cards and the five shared cards. Check if nothing is owed, call to match a bet, bet or raise to put in more, or fold to give up the pot.</p>
-            <p>Blinds are 5 and 10 chips. This table uses fixed bets: 10 before and on the flop, 20 on the turn and river, with at most one raise per round. A short stack can go all in; you never bet more than the other player can match. If no one folds, the best hand wins, or equal hands split the pot. Reset chips starts a fresh match.</p>
+            <p>Blinds are 5 and 10 chips. Use the slider or tap Min or Max to choose an amount, then tap Bet or Raise to confirm. A raise shows your total for the round, including any chips you already put in. Opening bets start at 10; a full raise must increase the bet by at least the last full bet or raise. A short stack can go all in for less, and you can never bet more than the other player can match. If no one folds, the best hand wins, or equal hands split the pot. Reset chips starts a fresh match.</p>
           </details>
         </div>
       </article>
@@ -135,7 +145,7 @@
 </main>
 <script src="checkers.js"></script>
 <script src="chicken.js"></script>
-<script src="poker.js?v=20261216-1" defer></script>
+<script src="poker.js?v=20261216-2" defer></script>
 </body>
 </html>
 

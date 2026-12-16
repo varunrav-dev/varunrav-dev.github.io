@@ -5,6 +5,7 @@
   const suitNames = ['spades', 'hearts', 'clubs', 'diamonds'];
   const names = ['high card', 'one pair', 'two pair', 'three of a kind', 'a straight', 'a flush', 'a full house', 'four of a kind', 'a straight flush'];
   const streets = ['Preflop', 'Flop', 'Turn', 'River'];
+  const bigBlind = 10;
   const rank = c => c % 13 + 2;
   function cmp(a, b) {
     for (let i = 0; i < Math.max(a.length, b.length); i++) {
@@ -64,12 +65,12 @@
       this.last = ''; this.resetStreet();
       const blind = Math.min(...this.stack);
       this.pay(this.dealer,Math.min(5,blind));
-      this.pay(1-this.dealer,Math.min(10,blind));
+      this.pay(1-this.dealer,Math.min(bigBlind,blind));
       this.turn(this.dealer);
       return true;
     }
     pay(p,n) { this.stack[p]-=n; this.paid[p]+=n; this.pot+=n; }
-    resetStreet() { this.paid = [0,0]; this.acted = [false,false]; this.raised = false; }
+    resetStreet() { this.paid = [0,0]; this.acted = [false,false]; this.minRaise = bigBlind; }
     turn(p) {
       // When chips are all-in, only a player who still owes chips gets a decision.
       if (this.stack.includes(0) && (this.paid[0] === this.paid[1] || this.paid[p] >= this.paid[1-p])) {
@@ -83,22 +84,25 @@
       const p = this.actor;
       if (p === null) return null;
       const q = 1-p, call = Math.max(0,this.paid[q]-this.paid[p]);
+      const high = Math.max(...this.paid);
       const cap = Math.min(this.paid[p]+this.stack[p],this.paid[q]+this.stack[q]);
-      const target = Math.min(this.paid[q]+(this.street<2?10:20),cap);
-      return {call, bet: !this.raised && target > this.paid[q] ? target-this.paid[p] : 0};
+      const wager = cap > high ? {min: Math.min(high+this.minRaise,cap), max: cap, raise: high>0} : null;
+      return {call, wager};
     }
-    act(action) {
+    act(action, target) {
       const l = this.legal();
-      if (!l || !['fold','call','bet'].includes(action) || (action==='bet' && !l.bet)) return false;
+      if (!l || !['fold','call','bet'].includes(action)) return false;
+      if (action==='bet' && (!l.wager || !Number.isSafeInteger(target) || target<l.wager.min || target>l.wager.max)) return false;
       const p = this.actor, q = 1-p;
       if (action==='fold') { this.last = ''; this.finish(q); return true; }
-      const n = action==='bet' ? l.bet : l.call;
+      const n = action==='bet' ? target-this.paid[p] : l.call;
       if (n > this.stack[p]) throw Error('Bet exceeds stack');
-      const verb = action==='bet' ? (l.call || this.paid[p] ? 'raises, putting in' : 'bets') : (l.call ? 'calls' : 'checks');
-      this.last = `${p===0?'You':'Computer'} ${p===0?verb.replace(/^(\w+)s\b/,'$1'):verb}${n?' '+n:''}.`;
       if (action==='bet') {
-        if (this.paid[q]>0) this.raised = true;
+        this.last = `${p===0?'You':'Computer'} ${l.wager.raise ? (p===0?'raise to':'raises to') : (p===0?'bet':'bets')} ${target}.`;
+        this.minRaise = Math.max(this.minRaise,target-Math.max(...this.paid));
         this.acted[q] = false;
+      } else {
+        this.last = p===0 ? (l.call ? `You call ${n}.` : 'You check.') : (l.call ? `Computer calls ${n}.` : 'Computer checks.');
       }
       this.pay(p,n);
       this.acted[p] = true;
@@ -153,7 +157,7 @@
       const equity = wins/trials, roll = this.rand();
       const odds = l.call/(this.pot+l.call || 1);
       if (l.call && equity<odds+.035 && roll<.92) this.act('fold');
-      else if (l.bet && (equity>.59 && roll<.86 || !l.call && roll<.08)) this.act('bet');
+      else if (l.wager && ((equity>.59 && roll<.86) || (!l.call && roll<.08))) this.act('bet',l.wager.min);
       else this.act('call');
     }
   }
@@ -163,7 +167,15 @@
   const $ = id => document.getElementById(id);
   const t = new Table();
   const ids = ['pkFold','pkCall','pkBet'];
+  const amount = $('pkAmount');
   let pending;
+  function showAmount() {
+    const w = t.actor===0 ? t.legal().wager : null;
+    if (!w) return;
+    $('pkAmountValue').textContent = `${amount.value} chips`;
+    amount.setAttribute('aria-valuetext',`${amount.value} chips`);
+    $('pkBet').textContent = `${w.raise ? 'Raise to' : 'Bet'} ${amount.value}`;
+  }
   function cards(id, values, count, hide = false) {
     $(id).replaceChildren(...Array.from({length:count},(_,i) => {
       const el = document.createElement('span'), card = values[i];
@@ -183,7 +195,7 @@
   }
   function focusButton(el) { if (el && !el.hidden && !el.disabled) el.focus({preventScroll:true}); }
   function render() {
-    const localFocus = [...ids,'pkDeal','pkReset','pkStatus'].some(id => document.activeElement === $(id));
+    const localFocus = [...ids,'pkDeal','pkReset','pkStatus','pkAmount','pkMin','pkMax'].some(id => document.activeElement === $(id));
     const l = t.actor===0 ? t.legal() : null;
     const btn = $('pkDeal');
     $('pkYou').textContent = t.stack[0]; $('pkCpu').textContent = t.stack[1]; $('pkPot').textContent = t.pot;
@@ -193,8 +205,16 @@
     btn.disabled = t.actor!==null || t.stack.includes(0);
     btn.textContent = t.hand ? 'Next hand' : 'Deal hand';
     $('pkCall').textContent = l && l.call ? `Call ${l.call}` : 'Check';
-    $('pkBet').textContent = l && l.bet ? `${l.call || t.paid[0] ? 'Raise' : 'Bet'} ${l.bet}` : 'Bet';
-    for (const id of ids) $(id).disabled = !l || id==='pkBet' && !l.bet;
+    const w = l && l.wager;
+    $('pkSizing').hidden = !w;
+    amount.disabled = $('pkMin').disabled = $('pkMax').disabled = !w || w.min===w.max;
+    for (const id of ids) $(id).disabled = !l || (id==='pkBet' && !w);
+    if (w) {
+      amount.min = w.min; amount.max = w.max; amount.value = w.min;
+      $('pkAmountLabel').textContent = w.raise ? 'Raise to (total this round)' : 'Bet amount';
+      $('pkAmountBounds').textContent = w.min===w.max ? `Only ${w.min} chips fits the stacks.` : `${w.min} to ${w.max} chips`;
+      showAmount();
+    } else $('pkBet').textContent = 'Bet / raise';
     cards('pkBoard',t.board,5); cards('pkPlayer',t.hole[0],2); cards('pkOpponent',t.hole[1],2,!t.show);
     $('pkReset').disabled = !t.hand;
     if (localFocus && (document.activeElement.disabled || document.activeElement === $('pkStatus')) && t.actor!==1) {
@@ -207,6 +227,11 @@
   }
   $('pkDeal').addEventListener('click', () => { if (t.deal()) render(); });
   $('pkReset').addEventListener('click', () => { t.reset(); render(); focusButton($('pkDeal')); });
-  ids.forEach((id,i) => $(id).addEventListener('click', () => { if (t.actor===0 && t.act(['fold','call','bet'][i])) render(); }));
+  amount.addEventListener('input',showAmount);
+  $('pkMin').addEventListener('click', () => { amount.value = amount.min; showAmount(); });
+  $('pkMax').addEventListener('click', () => { amount.value = amount.max; showAmount(); });
+  ids.forEach((id,i) => $(id).addEventListener('click', () => {
+    if (t.actor===0 && t.act(['fold','call','bet'][i],amount.valueAsNumber)) render();
+  }));
   render();
 })();
