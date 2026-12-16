@@ -1,6 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MzmBSwkxKdReVAEgjLSp6wk7Qny+NOfOCV3z1adQ3ps='; style-src 'sha256-wjS6rvw7sk7c7nSgP89wR+6z3h8KZSd7KFrqj87qnOw='; connect-src https://hstgixferkofulyepmch.supabase.co; base-uri 'none'; form-action 'none'"><title>Reset Paper Desk password</title><style>*{box-sizing:border-box}html{color-scheme:dark;background:#0e0f10;color:#f7f5f2;font:16px/1.45 system-ui,sans-serif}body{margin:0}main{max-width:490px;margin:0 auto;padding:28px 16px}a{color:#ffac67}h1{font-size:1.75rem;margin:10px 0}p{color:#c3c3cc}label{display:block;margin-top:13px;font-weight:670}input{display:block;width:100%;min-height:46px;margin:4px 0 14px;background:#101113;border:1px solid #5a5d64;color:inherit;border-radius:8px;padding:8px 10px;font:inherit}section{background:#17191c;border:1px solid #303238;border-radius:15px;padding:16px}button{margin-top:3px;border:0;min-height:44px;padding:8px 12px;border-radius:7px;background:#ffac67;color:#17110b;font:inherit;font-weight:730}.reset-actions{display:flex;flex-wrap:wrap;gap:7px}.reset-actions button{margin-top:0}button.secondary{background:#27292e;color:#f7f5f2;border:1px solid #464851}button:disabled{opacity:.55}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #ffcb9b;outline-offset:2px}</style></head>
-<body><main><a href="paper-desk.html">Back to Paper Desk</a><h1>Reset your Paper Desk password</h1>
-<section><form id="requestReset"><p>Enter the email you use with a Paper Desk password. If you use GitHub, go back and choose Continue with GitHub.</p><label for="resetEmail">Email</label><input id="resetEmail" autocomplete="email" type="email" required maxlength="254"><div class="reset-actions"><button id="sendReset">Email a reset code</button><button id="alreadyHaveCode" class="secondary" type="button">I have a code</button></div></form>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CiyGf/tLe81O0J5guuOn/5Cwcpb4/6YzJrdFpZvhCv0='; style-src 'sha256-wjS6rvw7sk7c7nSgP89wR+6z3h8KZSd7KFrqj87qnOw='; connect-src https://hstgixferkofulyepmch.supabase.co; base-uri 'none'; form-action 'none'"><title>Reset Market Theory password</title><style>*{box-sizing:border-box}html{color-scheme:dark;background:#0e0f10;color:#f7f5f2;font:16px/1.45 system-ui,sans-serif}body{margin:0}main{max-width:490px;margin:0 auto;padding:28px 16px}a{color:#ffac67}h1{font-size:1.75rem;margin:10px 0}p{color:#c3c3cc}label{display:block;margin-top:13px;font-weight:670}input{display:block;width:100%;min-height:46px;margin:4px 0 14px;background:#101113;border:1px solid #5a5d64;color:inherit;border-radius:8px;padding:8px 10px;font:inherit}section{background:#17191c;border:1px solid #303238;border-radius:15px;padding:16px}button{margin-top:3px;border:0;min-height:44px;padding:8px 12px;border-radius:7px;background:#ffac67;color:#17110b;font:inherit;font-weight:730}.reset-actions{display:flex;flex-wrap:wrap;gap:7px}.reset-actions button{margin-top:0}button.secondary{background:#27292e;color:#f7f5f2;border:1px solid #464851}button:disabled{opacity:.55}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #ffcb9b;outline-offset:2px}</style></head>
+<body><main><a href="paper-desk.html">Back to Market Theory</a><h1>Reset your Market Theory password</h1>
+<section><form id="requestReset"><p>Enter the email you use with a Market Theory password. If you use GitHub, go back and choose Continue with GitHub.</p><label for="resetEmail">Email</label><input id="resetEmail" autocomplete="email" type="email" required maxlength="254"><div class="reset-actions"><button id="sendReset">Email a reset code</button><button id="alreadyHaveCode" class="secondary" type="button">I have a code</button></div></form>
 <form id="verifyCode" hidden><label for="verifyEmail">Email</label><input id="verifyEmail" autocomplete="email" type="email" required maxlength="254"><label for="resetCode">Eight-digit code</label><input id="resetCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" required><div class="reset-actions"><button id="checkCode">Verify code</button><button id="backToRequest" class="secondary" type="button">Request another code</button></div></form>
 <form id="setPassword" hidden><label for="newPassword">New password (at least 12 characters)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="12" required><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" required><button id="saveReset">Save new password</button></form><p id="resetStatus" role="status"></p></section>
 </main><script>const provider='https://hstgixferkofulyepmch.supabase.co',publicKey='sb_publishable_QYQc7KjwXBIWRgk9UPzpLw_84tv9moU';
@@ -28,9 +28,9 @@ $(`requestReset`).onsubmit=async event=>{
  try{
    await call(`recover`,`POST`,{email});
    $(`verifyEmail`).value=email;$(`resetEmail`).value=``;
-   status(`If this address can receive a reset code, look for an email from Paper Desk. Check spam if it doesn't arrive.`);
+   status(`If this address can receive a reset code, look for your Market Theory reset email. Check spam if it doesn't arrive.`);
    screen(`verify`);
- }catch{status(`Could not reach Paper Desk. Wait a minute before trying again.`);}
+ }catch{status(`Could not reach Market Theory. Wait a minute before trying again.`);}
  finally{$(`sendReset`).disabled=false;$(`alreadyHaveCode`).disabled=false;pending=false;}
 };
 $(`verifyCode`).onsubmit=async event=>{
@@ -44,13 +44,13 @@ $(`verifyCode`).onsubmit=async event=>{
    if(typeof body.access_token!==`string`||typeof body.user?.id!==`string`||address(body.user.email??``)!==email){invalid();return;}
    if(body.user.app_metadata?.provider!==`email`){
      void call(`logout?scope=local`,`POST`,{},body.access_token).catch(()=>{});
-     status(`This account uses GitHub. Go back to Paper Desk and choose Continue with GitHub.`);return;
+     status(`This account uses GitHub. Go back to Market Theory and choose Continue with GitHub.`);return;
    }
    const expires=Number(body.expires_in);
    if(!Number.isFinite(expires)||expires<=0){invalid();return;}
    recovery={id:body.user.id,token:body.access_token,until:Date.now()+Math.min(expires,900)*1000};
    $(`verifyCode`).reset();
-   status(`Choose a new password for this Paper Desk account.`);screen(`set`);
+   status(`Choose a new password for this Market Theory account.`);screen(`set`);
  }catch{status(`Could not confirm the code. If it no longer works, request a new one.`);}
  finally{$(`checkCode`).disabled=false;$(`backToRequest`).disabled=false;pending=false;}
 };
@@ -71,7 +71,7 @@ $(`setPassword`).onsubmit=async event=>{
      clearSession();screen(`request`);status(`Could not change the password. Request a new code.`);return;
    }
    if(body?.id!==authorized.id){clearSession();screen(`done`);status(`Could not confirm the change. Try signing in with your new password before requesting another code.`);return;}
-   clearSession();screen(`done`);status(`Password changed. Go back to Paper Desk and sign in with your new password.`);
+   clearSession();screen(`done`);status(`Password changed. Go back to Market Theory and sign in with your new password.`);
    void call(`logout?scope=local`,`POST`,{},authorized.token).catch(()=>{});
  }catch{clearSession();screen(`done`);status(`Could not confirm the change. Try signing in with your new password before requesting another code.`);}
  finally{pending=false;$(`saveReset`).disabled=false;}
