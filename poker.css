@@ -1,0 +1,47 @@
+#poker{scroll-margin-top:16px}
+.pk-table{
+  margin:18px 0 0; padding:14px 12px; display:grid; gap:12px;
+  color:#eefaf3; border:1px solid #356456; border-radius:14px;
+  background:radial-gradient(ellipse at center,#193e32,#10251f 84%);
+  box-shadow:inset 0 0 0 3px #081b1680;
+}
+.pk-top{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;color:#cae3d9;font-size:.74rem;padding:0 2px}
+#pkPhase{color:#fff;font-weight:750}
+.pk-seat,.pk-center{display:grid;justify-items:center;gap:5px;min-width:0}
+.pk-seat p{font-size:.85rem;color:#e3f6ed}
+.pk-seat strong{border-left:1px solid #5b8475;padding-left:.48rem;margin-left:.35rem;color:#fff;font-variant-numeric:tabular-nums}
+.pk-center{padding:6px 0}
+.pk-pot{background:#0b211a;border:1px solid #527866;border-radius:999px;padding:1px 10px;font-size:.8rem;color:#e3f6ed}
+.pk-pot strong{color:#ffc487;margin-left:.3em;font-variant-numeric:tabular-nums}
+.pk-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,43px);gap:5px;justify-content:center;width:min(100%,95px)}
+.pk-board{width:min(100%,235px)}
+.pk-card{aspect-ratio:4/5;border-radius:6px;display:grid;place-items:center;white-space:nowrap;background:#f7f7f2;color:#162521;font-weight:800;font-size:clamp(.67rem,3.6vw,1.05rem);box-shadow:0 2px 3px #0006}
+.pk-red{color:#9f1931}
+.pk-empty{background:#061b1433;border:1px dashed #74998c;box-shadow:none}
+.pk-back{background:repeating-linear-gradient(135deg,#234a42 0 4px,#173a32 4px 8px);border:2px solid #94bcad}
+.pk-status{margin-top:12px;margin-bottom:10px;min-height:46px}
+.pk-status:focus-visible,.pk-rules summary:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.pk-sizing{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;margin-bottom:8px;padding:9px 10px;border:1px solid #554536;border-radius:10px;background:#201b18;font-size:.82rem}
+.pk-sizing[hidden]{display:none}
+.pk-sizing label{align-self:center;font-weight:650}
+.pk-size-value{align-self:center;color:var(--accent);font-weight:750;font-variant-numeric:tabular-nums}
+.pk-size-controls{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+.pk-size-controls .game-btn{min-width:44px;min-height:44px;padding:4px 8px;font-size:.8rem}
+#pkAmount{width:100%;min-width:0;height:44px;margin:0;accent-color:var(--primary);cursor:pointer}
+#pkAmount:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+#pkAmount:disabled{cursor:default}
+.pk-size-bounds{grid-column:1/-1;color:var(--muted);font-size:.76rem}
+.pk-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pk-actions .game-btn{padding:6px 4px;line-height:1.2;min-width:0;overflow-wrap:normal;font-size:.86rem}
+.pk-actions .game-btn:disabled{cursor:default;border-color:#40403d;color:#a9a39e;background:#171715}
+.pk-match{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+.pk-match .pk-deal:enabled,#pkCall:enabled{background:var(--primary);color:#000;font-weight:750}
+.pk-match .pk-deal:enabled:hover,#pkCall:enabled:hover{background:var(--primary-hover)}
+.pk-rules{margin-top:12px;color:var(--muted);font-size:.85rem}
+.pk-rules summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--accent);font-weight:650}
+.pk-rules p+p{margin-top:6px}
+@media(min-width:620px){
+  .pk-table{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr);padding:18px;align-items:center;gap:16px 5px}
+  .pk-top{grid-column:1/-1}
+  .pk-seat,.pk-center{padding-bottom:5px}
+}

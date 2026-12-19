@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects</title>
+<meta name="description" content="Selected projects.">
+<link rel="stylesheet" href="styles.css?v=orange-2026-12-16">
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap">
+    <span class="brand">Projects</span>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="book.html">Book with me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="site">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow" aria-hidden="true">Projects</p>
+      <h1>Projects</h1>
+      <p class="summary">Here are some projects I have been working on in my free time and at work. I have left live work data and demos out of my work projects with regards to privacy</p>
+    </div>
+  </header>
+
+  <div class="wrap main">
+    <section aria-label="Projects">
+      <article class="case" id="paper-desk">
+        <div class="case-body">
+          <p class="tag"><span class="case-num">01</span> Trading simulator</p>
+          <h3>Market Theory</h3>
+          <p class="copy">Trade stocks, calls, and puts. Chart any U.S. stock, track a portfolio, build watchlists, and pick contracts from the demo stocks&rsquo; options ladders.</p>
+          <div class="game-row"><a class="game-btn" href="paper-desk.html">Open Market Theory</a></div>
+          <p class="caveat">Try it as a guest or sign in with an existing account to save across devices.</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-body">
+          <p class="tag"><span class="case-num">02</span> Sales intake prototype</p>
+          <h3>Insurance texting prototype</h3>
+          <p class="copy">A friend and I built a prototype for an insurance sales team. A lead could answer intake questions in a demo conversation, and the details appeared in a lead profile. A dashboard grouped leads by stage, surfaced conversations that needed a person, and tracked callback requests.</p>
+          <ol class="flow" aria-label="How the system works">
+            <li>Collect details in chat</li>
+            <li>Update the lead profile</li>
+            <li>Flag a handoff or callback</li>
+          </ol>
+          <figure class="demo">
+            <video class="video" controls playsinline preload="metadata" src="echo-demo.mp4"></video>
+            <figcaption>Demo walkthrough, 2:02. The leads shown are fictional.</figcaption>
+          </figure>
+          <p class="caveat"><strong>Prototype only.</strong> The demo used fictional leads. Live texting and calendar booking were not connected. Sales KPIs and other integrations were part of the requested scope, not shown in the demo.</p>
+        </div>
+      </article>
+
+      <article class="case" id="platform-ops-console">
+        <div class="case-body">
+          <p class="tag"><span class="case-num">03</span> Workflow platform</p>
+          <h3>Platform Ops Console</h3>
+          <p class="copy">Here is a demo of how I compartmentalized my California operational tasks into the platform operations consoles. This video will walk you through five processes that I owned and was able to fully automate in the console with only human review needed on decisions the AI couldn’t make</p>
+          <figure class="demo">
+            <video class="video" controls playsinline preload="metadata" aria-label="Platform Ops Console walkthrough" poster="platform-ops-console-poster.jpg" src="platform-ops-console.mp4"></video>
+            <figcaption>Redacted demo walkthrough, 1:28.</figcaption>
+          </figure>
+          <ol class="flow" aria-label="How the system works">
+            <li>Gather context</li>
+            <li>Review a proposed action</li>
+            <li>Run the approved change</li>
+          </ol>
+          <p class="tools">Claude &middot; Vercel</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-body">
+          <p class="tag"><span class="case-num">04</span> Document intake</p>
+          <h3>Utility document intake and review</h3>
+          <p class="copy">I set up a single place for partners to submit utility forms and emails. I built a classifier that sorted replies into accepted, rejected, or needs review, then used Python and Airflow to load the submission data into Snowflake.</p>
+          <ol class="flow" aria-label="How the system works">
+            <li>Collect forms and emails</li>
+            <li>Classify replies</li>
+            <li>Load the submission record</li>
+          </ol>
+          <p class="tools">Supabase &middot; OpenAI APIs &middot; Python &middot; Airflow &middot; Snowflake</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-body">
+          <p class="tag"><span class="case-num">05</span> Data products</p>
+          <h3>Enrollment reporting system</h3>
+          <p class="copy">I built SQL and dbt models in Snowflake and dashboards in Looker to track enrollment volume, status, and exceptions. Weekly dashboards and automated emails replaced the spreadsheet-based reporting process.</p>
+          <ol class="flow" aria-label="How the system works">
+            <li>Model enrollment data</li>
+            <li>Show status and exceptions</li>
+            <li>Send weekly updates</li>
+          </ol>
+          <p class="tools">SQL &middot; dbt &middot; Snowflake &middot; Looker</p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>Albany, New York</span>
+    </footer>
+  </div>
+</main>
+<script src="analytics.js?v=20261216-2" defer></script>
+</body>
+</html>

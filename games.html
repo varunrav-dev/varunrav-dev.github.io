@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games</title>
+<meta name="description" content="Play AI poker, race through Chicken Crossing, or play Checkers in your browser.">
+<link rel="stylesheet" href="styles.css?v=orange-2026-12-16">
+<link rel="stylesheet" href="poker.css?v=20261216-2">
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap">
+    <span class="brand">Games</span>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="games.html" aria-current="page">Games</a></li>
+        <li><a href="book.html">Book with me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="site">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Interactive</p>
+      <h1>Play a game</h1>
+      <p class="summary">Play AI poker, Chicken Crossing, or Checkers.</p>
+    </div>
+  </header>
+
+  <div class="wrap main">
+    <section aria-labelledby="poker-title" id="poker">
+      <article class="case">
+        <div class="case-body">
+          <p class="tag"><span class="case-num">01</span> Play chips only</p>
+          <h3 id="poker-title">AI Poker</h3>
+          <p class="copy">Play heads-up Texas Hold'em against the computer. Start with 200 play chips each. No signup, deposits, or prizes.</p>
+          <div class="pk-table">
+            <div class="pk-top"><span id="pkPhase">Ready to play</span><span id="pkDealer">Blinds 5 / 10</span></div>
+            <div class="pk-seat">
+              <p>Computer <strong><span id="pkCpu">200</span> chips</strong></p>
+              <div id="pkOpponent" class="pk-cards" role="group" aria-label="Computer's cards"></div>
+            </div>
+            <div class="pk-center">
+              <p class="pk-pot">Pot <strong id="pkPot">0</strong></p>
+              <div id="pkBoard" class="pk-cards pk-board" role="group" aria-label="Community cards"></div>
+            </div>
+            <div class="pk-seat">
+              <p>You <strong><span id="pkYou">200</span> chips</strong></p>
+              <div id="pkPlayer" class="pk-cards" role="group" aria-label="Your cards"></div>
+            </div>
+          </div>
+          <p id="pkStatus" class="game-status pk-status" role="status" tabindex="-1">Deal a hand to start.</p>
+          <div id="pkSizing" class="pk-sizing" role="group" aria-labelledby="pkAmountLabel" hidden>
+            <label id="pkAmountLabel" for="pkAmount">Bet amount</label>
+            <span id="pkAmountValue" class="pk-size-value"></span>
+            <div class="pk-size-controls">
+              <button class="game-btn" id="pkMin" type="button">Min</button>
+              <input id="pkAmount" type="range" step="1" aria-describedby="pkAmountBounds">
+              <button class="game-btn" id="pkMax" type="button">Max</button>
+            </div>
+            <p id="pkAmountBounds" class="pk-size-bounds"></p>
+          </div>
+          <div class="pk-actions" role="group" aria-label="Poker actions">
+            <button class="game-btn" id="pkFold" type="button" disabled>Fold</button>
+            <button class="game-btn" id="pkCall" type="button" disabled>Check</button>
+            <button class="game-btn" id="pkBet" type="button" disabled>Bet / raise</button>
+          </div>
+          <div class="pk-actions pk-match" role="group" aria-label="Match controls">
+            <button class="game-btn pk-deal" id="pkDeal" type="button" disabled>Deal hand</button>
+            <button class="game-btn" id="pkReset" type="button" disabled>Reset chips</button>
+          </div>
+          <noscript><p class="caveat">Enable JavaScript to play poker.</p></noscript>
+          <details class="pk-rules">
+            <summary>How to play</summary>
+            <p>Make your best five-card hand from your two cards and the five shared cards. Check if nothing is owed, call to match a bet, bet or raise to put in more, or fold to give up the pot.</p>
+            <p>Blinds are 5 and 10 chips. Use the slider or tap Min or Max to choose an amount, then tap Bet or Raise to confirm. A raise shows your total for the round, including any chips you already put in. Opening bets start at 10; a full raise must increase the bet by at least the last full bet or raise. A short stack can go all in for less, and you can never bet more than the other player can match. If no one folds, the best hand wins, or equal hands split the pot. Reset chips starts a fresh match.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="chicken-title">
+      <article class="case">
+        <div class="case-body">
+          <p class="tag"><span class="case-num">02</span> Playable in the browser</p>
+          <h3 id="chicken-title">Chicken crossing</h3>
+          <p class="copy">Why did the chicken cross the road? To get to the other side, if you can dodge the traffic. Each crossing speeds the cars up. You get three lives.</p>
+          <p class="game-status" id="chStatus" role="status">Loading...</p>
+          <div class="ch-stage">
+            <canvas class="ch-canvas" id="chCanvas" width="480" height="576" aria-label="Chicken crossing game board"></canvas>
+            <div class="ch-pad" aria-label="Movement controls">
+              <button class="up" type="button" data-dx="0" data-dy="-1" aria-label="Move up">&#8593;</button>
+              <button class="left" type="button" data-dx="-1" data-dy="0" aria-label="Move left">&#8592;</button>
+              <button class="down" type="button" data-dx="0" data-dy="1" aria-label="Move down">&#8595;</button>
+              <button class="right" type="button" data-dx="1" data-dy="0" aria-label="Move right">&#8594;</button>
+            </div>
+          </div>
+          <div class="game-row">
+            <button class="game-btn" id="chNew" type="button">New game</button>
+            <span class="game-score" id="chScore"></span>
+          </div>
+          <p class="ch-keys">Arrow keys or WASD on a keyboard, swipe or the arrow buttons on a touch screen.</p>
+          <p class="tools">JavaScript &middot; canvas &middot; no libraries</p>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="checkers-title">
+      <article class="case">
+        <div class="case-body">
+          <p class="tag"><span class="case-num">03</span> Playable in the browser</p>
+          <h3 id="checkers-title">Checkers</h3>
+          <p class="copy">You play green against the computer. Captures are forced, kings move both ways. Tap one of your pieces, then a highlighted square.</p>
+          <p class="game-status" id="ckStatus" role="status">Loading...</p>
+          <div class="ck-board" id="ckBoard" role="group" aria-label="Checkers board"></div>
+          <div class="game-row">
+            <button class="game-btn" id="ckNew" type="button">New game</button>
+            <span class="game-score" id="ckScore"></span>
+          </div>
+          <p class="tools">JavaScript &middot; CSS grid &middot; no libraries</p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>Albany, New York</span>
+    </footer>
+  </div>
+</main>
+<script src="checkers.js"></script>
+<script src="chicken.js"></script>
+<script src="poker.js?v=20261216-2" defer></script>
+<script src="analytics.js?v=20261216-2" defer></script>
+</body>
+</html>
+
